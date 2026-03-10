@@ -1,0 +1,367 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Cristian Muñoz — Product Designer</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Anton&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500&display=swap" rel="stylesheet" />
+
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            anton: ['Anton', 'sans-serif'],
+            body: ['DM Sans', 'sans-serif'],
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+   .wraper { max-width: 1400px; margin: 0 auto; }
+    body {
+      font-family: 'DM Sans', sans-serif;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* Gradient name */
+    .gradient-name {
+      background: linear-gradient(90deg, #f472b6 0%, #fb923c 55%, #facc15 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    /* Nav underline */
+    .nav-link { position: relative; transition: color 0.2s; }
+    .nav-link::after {
+      content: ''; position: absolute; bottom: -3px; left: 0;
+      width: 0; height: 2px; background: #7c3aed; transition: width 0.25s;
+    }
+    .nav-link:hover::after, .nav-link.active::after { width: 100%; }
+
+    /* Toggle */
+    .toggle-wrap { cursor: pointer; }
+    .toggle-track {
+      width: 56px; height: 30px; border-radius: 999px;
+      display: flex; align-items: center; padding: 0 4px;
+      position: relative; transition: background-color 0.3s;
+    }
+    .toggle-thumb {
+      width: 22px; height: 22px; border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 13px; position: absolute;
+      transition: transform 0.35s ease, background-color 0.3s;
+    }
+
+    /* Social hover */
+    .social-icon { transition: transform 0.2s ease, border-color 0.2s ease; }
+    .social-icon:hover { transform: translateY(-3px); border-color: #7c3aed !important; }
+
+    /* Mobile menu */
+    .mobile-menu { max-height: 0; overflow: hidden; transition: max-height 0.35s ease; }
+    .mobile-menu.open { max-height: 600px; }
+
+    /* Fade up */
+    @keyframes fadeUp { from { opacity:0; transform:translateY(28px); } to { opacity:1; transform:translateY(0); } }
+    .fu { animation: fadeUp 0.6s ease forwards; }
+    .d1{animation-delay:0.05s;opacity:0} .d2{animation-delay:0.15s;opacity:0}
+    .d3{animation-delay:0.25s;opacity:0} .d4{animation-delay:0.35s;opacity:0}
+    .d5{animation-delay:0.45s;opacity:0}
+
+    /* ══════════════════════════════
+       DESKTOP (1024px+)
+    ══════════════════════════════ */
+    @media (min-width: 1024px) {
+      .car-image { display: flex; }
+      .hero-grid { display: grid; grid-template-columns: 1fr 1fr; }
+      .hero-text { text-align: left; align-items: flex-start; }
+      #cvBtn { width: auto; }
+    }
+
+    /* ══════════════════════════════
+       TABLET + MOBILE (0px - 1023px)
+    ══════════════════════════════ */
+    @media (max-width: 1023px) {
+      /* Car image + Sparkle HIDE */
+      .car-image { display: none !important; }
+      .sparkle   { display: none !important; }
+
+      /* Navbar padding */
+      nav {
+        padding-left: 20px !important;
+        padding-right: 20px !important;
+      }
+
+      /* Push content below navbar, fill remaining height */
+      main {
+        min-height: calc(100vh - 72px);
+        display: flex;
+        align-items: flex-start;
+        padding-top: 48px !important;
+        padding-left: 20px !important;
+        padding-right: 20px !important;
+      }
+
+      /* Hero single column, centered, full width */
+      .hero-grid {
+        display: flex !important;
+        flex-direction: column !important;
+        align-items: center !important;
+        gap: 0 !important;
+        width: 100% !important;
+      }
+
+      /* Text col centered, full width */
+      .hero-text {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        text-align: center;
+        width: 100%;
+      }
+
+      /* Headings center + fill width + bigger font */
+      .hero-text h1,
+      .hero-text h2 {
+        text-align: center;
+        width: 100%;
+      }
+
+      .hero-text h1 { font-size: clamp(92px, 18vw, 152px) !important; }
+      .hero-text h2 { font-size: clamp(58px, 12vw, 100px) !important; }
+
+      /* Social icons — single row, smaller size, no wrap */
+      #socialRow {
+        justify-content: center;
+        flex-wrap: nowrap !important;
+        gap: 8px !important;
+        width: 100%;
+      }
+
+      #socialRow .social-icon {
+        width: 38px !important;
+        height: 38px !important;
+        flex-shrink: 0;
+        border-radius: 10px !important;
+      }
+
+      #socialRow .social-icon img {
+        width: 18px !important;
+        height: 18px !important;
+      }
+
+      /* CV button full width */
+      #cvBtn { width: 100% !important; }
+    }
+  </style>
+</head>
+<div class="wraper">
+<body class="dark:bg-black bg-white transition-colors duration-300">
+
+  <!-- NAVBAR -->
+  <!-- Desktop: logo + links + toggle + contact -->
+  <!-- Tablet/Mobile: logo + hamburger only -->
+  <nav class="flex items-center justify-between px-8 lg:px-14 py-5">
+
+    <!-- Logo -->
+    <a href="#">
+      <img src="assets/Logo.png" alt="tian" class="h-8 dark:brightness-100 brightness-0">
+    </a>
+
+    <!-- Desktop links (only lg+) -->
+    <div class="hidden lg:flex items-center gap-10">
+      <a href="#" class="nav-link active dark:text-white text-black text-sm font-medium">Home</a>
+      <a href="#" class="nav-link dark:text-gray-400 text-gray-500 text-sm font-medium dark:hover:text-white hover:text-black">Portfolio</a>
+      <a href="#" class="nav-link dark:text-gray-400 text-gray-500 text-sm font-medium dark:hover:text-white hover:text-black">Skills</a>
+      <a href="#" class="nav-link dark:text-gray-400 text-gray-500 text-sm font-medium dark:hover:text-white hover:text-black">About Me</a>
+    </div>
+
+    <!-- Desktop right (only lg+) -->
+    <div class="hidden lg:flex items-center gap-3">
+      <div class="toggle-wrap" onclick="toggleTheme()">
+        <div class="toggle-track" id="track" style="background-color:#facc15;">
+          <div class="toggle-thumb" id="thumb" style="background-color:#000; transform:translateX(2px);">🌙</div>
+        </div>
+      </div>
+      <button class="bg-[#925FF0] hover:bg-violet-700 text-white text-sm font-semibold px-6 py-[10px] transition-colors">
+        Contact Me
+      </button>
+    </div>
+
+    <!-- Hamburger (tablet + mobile = below lg) -->
+    <button class="lg:hidden dark:text-white text-black" onclick="toggleMenu()">
+      <svg id="menuIcon" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+        <path stroke-linecap="round" d="M4 6h16M4 12h16M4 18h16"/>
+      </svg>
+    </button>
+  </nav>
+
+  <!-- Mobile/Tablet Dropdown Menu -->
+  <div class="mobile-menu lg:hidden dark:bg-black bg-white border-t dark:border-gray-800 border-gray-100" id="mobileMenu">
+    <div class="flex flex-col gap-5 px-8 py-5">
+      <a href="#" class="dark:text-white text-black text-sm font-medium">Home</a>
+      <a href="#" class="dark:text-gray-400 text-gray-500 text-sm">Portfolio</a>
+      <a href="#" class="dark:text-gray-400 text-gray-500 text-sm">Skills</a>
+      <a href="#" class="dark:text-gray-400 text-gray-500 text-sm">About Me</a>
+      <div class="flex items-center gap-4">
+        <div class="toggle-wrap" onclick="toggleTheme()">
+          <div class="toggle-track" id="trackM" style="background-color:#facc15;">
+            <div class="toggle-thumb" id="thumbM" style="background-color:#000; transform:translateX(2px);">🌙</div>
+          </div>
+        </div>
+        <button class="bg-[#925FF0] text-white text-sm font-semibold px-5 py-2">Contact Me</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- HERO -->
+  <main class="flex-1 px-8 lg:px-14 py-6">
+    <div class="hero-grid grid grid-cols-2 gap-8 items-center h-full">
+
+      <!-- COL 1: Text + Icons + Button -->
+      <div class="hero-text">
+        <!-- Title + sparkle -->
+        <div class="relative fu d1">
+          <h1 class="font-anton dark:text-white text-black leading-[0.88]"
+              style="font-size: clamp(68px, 11vw, 152px); letter-spacing: -1px;">
+            PRODUCT<br>DESIGNER
+          </h1>
+          <span class="sparkle absolute" style="top:5px; right:2px; width:100px; height:100px;">
+            <img src="assets/Portal.png" alt="✦" class="w-full h-full dark:brightness-100 brightness-0">
+          </span>
+        </div>
+
+        <!-- Name -->
+        <h2 class="font-anton gradient-name leading-[0.9] fu d2"
+            style="font-size: clamp(40px, 7vw, 100px); letter-spacing:-1px; margin-top:2px;">
+          CRISTIAN MUÑOZ
+        </h2>
+
+        <!-- Social icons -->
+        <div class="flex items-center gap-6 mt-8 fu d3" id="socialRow">
+          <a href="#" class="social-icon w-[52px] h-[52px] rounded-xl border-2 dark:border-white border-black flex items-center justify-center">
+            <img src="assets/instagram.png" class="w-6 h-6 dark:brightness-100 brightness-0" alt="ig">
+          </a>
+          <a href="#" class="social-icon w-[52px] h-[52px] rounded-xl border-2 dark:border-white border-black flex items-center justify-center">
+            <img src="assets/Figma.png" class="w-6 h-6 dark:brightness-100 brightness-0" alt="figma">
+          </a>
+          <a href="#" class="social-icon w-[52px] h-[52px] rounded-xl border-2 dark:border-white border-black flex items-center justify-center">
+            <img src="assets/linkedin.png" class="w-6 h-6 dark:brightness-100 brightness-0" alt="li">
+          </a>
+          <a href="#" class="social-icon w-[52px] h-[52px] rounded-xl border-2 dark:border-white border-black flex items-center justify-center">
+            <img src="assets/twitter.png" class="w-6 h-6 dark:brightness-100 brightness-0" alt="tw">
+          </a>
+          <a href="#" class="social-icon w-[52px] h-[52px] rounded-xl border-2 dark:border-white border-black flex items-center justify-center">
+            <img src="assets/telegram.png" class="w-6 h-6 dark:brightness-100 brightness-0" alt="tg">
+          </a>
+          <a href="#" class="social-icon w-[52px] h-[52px] rounded-xl border-2 dark:border-white border-black flex items-center justify-center">
+            <img src="assets/Medium Logo.png" class="w-6 h-6 dark:brightness-100 brightness-0" alt="md">
+          </a>
+        </div>
+
+        <!-- CV Button -->
+        <div class="mt-5 fu d4 w-full">
+          <button id="cvBtn"
+            class="dark:bg-[#181818] bg-gray-900 hover:bg-gray-800 text-white px-7 py-[13px] flex items-center justify-center gap-3 text-sm font-medium transition-all hover:border-violet-500">
+            Download Curriculum Vitae
+            <img src="assets/arrow-circle-right.png" alt="→" class="w-5 h-5 brightness-[10]">
+          </button>
+        </div>
+      </div>
+
+      <!-- COL 2: Car Image -->
+      <div class="car-image flex items-center justify-center fu d5">
+        <img
+          src="assets/colorful-car.png"
+          alt="Neon car"
+          class="object-cover"
+          style="width: 100%; max-width: 420px; height: 450px;"
+        />
+      </div>
+
+    </div>
+  </main>
+</div>
+  <!-- JAVASCRIPT -->
+  <script>
+    let isDark = true;
+
+    function toggleTheme() {
+      isDark = !isDark;
+      const html   = document.documentElement;
+      const track  = document.getElementById('track');
+      const thumb  = document.getElementById('thumb');
+      const trackM = document.getElementById('trackM');
+      const thumbM = document.getElementById('thumbM');
+
+      if (isDark) {
+        html.classList.add('dark');
+        track.style.backgroundColor = '#facc15';
+        thumb.style.backgroundColor = '#000';
+        thumb.style.transform = 'translateX(2px)';
+        thumb.innerHTML = '🌙';
+        trackM.style.backgroundColor = '#facc15';
+        thumbM.style.backgroundColor = '#000';
+        thumbM.style.transform = 'translateX(2px)';
+        thumbM.innerHTML = '🌙';
+      } else {
+        html.classList.remove('dark');
+        track.style.backgroundColor = '#d1d5db';
+        thumb.style.backgroundColor = '#ffffff';
+        thumb.style.transform = 'translateX(26px)';
+        thumb.innerHTML = '☀️';
+        trackM.style.backgroundColor = '#d1d5db';
+        thumbM.style.backgroundColor = '#ffffff';
+        thumbM.style.transform = 'translateX(26px)';
+        thumbM.innerHTML = '☀️';
+      }
+    }
+
+    // Mobile/Tablet menu
+    let menuOpen = false;
+    function toggleMenu() {
+      menuOpen = !menuOpen;
+      document.getElementById('mobileMenu').classList.toggle('open', menuOpen);
+      document.getElementById('menuIcon').innerHTML = menuOpen
+        ? '<path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/>'
+        : '<path stroke-linecap="round" d="M4 6h16M4 12h16M4 18h16"/>';
+    }
+
+    // Nav active state (desktop)
+    document.querySelectorAll('.nav-link').forEach(link => {
+      link.addEventListener('click', () => {
+        document.querySelectorAll('.nav-link').forEach(l => {
+          l.classList.remove('active', 'dark:text-white', 'text-black');
+          l.classList.add('dark:text-gray-400', 'text-gray-500');
+        });
+        link.classList.add('active', 'dark:text-white', 'text-black');
+        link.classList.remove('dark:text-gray-400', 'text-gray-500');
+      });
+    });
+
+    // CV button width = social row width (desktop only)
+    function setCvWidth() {
+      const row = document.getElementById('socialRow');
+      const btn = document.getElementById('cvBtn');
+      if (window.innerWidth >= 1024 && row && btn) {
+        btn.style.width = row.offsetWidth + 'px';
+      } else if (btn) {
+        btn.style.width = '100%';
+      }
+    }
+
+    window.addEventListener('load', setCvWidth);
+    window.addEventListener('resize', setCvWidth);
+  </script>
+
+</body>
+</html>
